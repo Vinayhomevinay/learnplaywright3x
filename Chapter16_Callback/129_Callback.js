@@ -4,7 +4,7 @@ function test(dadad, callMewhenDone){
 }
 
 test("Verify the login page is working", async (page) =>{
-
+    console.log("understand the logic behind this");
 });
 
 function garimaStory(item, callMeWhenStoreIsEmpty){
