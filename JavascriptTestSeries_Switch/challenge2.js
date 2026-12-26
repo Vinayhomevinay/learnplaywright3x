@@ -1,29 +1,27 @@
 function isValidJsSwitchIdentifier(name) {
+  // write your code here
   const RESERVED_WORDS = new Set(["case", "default", "return", "break", "continue", "switch"]);
+  let val = name.trim();
+  let len = val.length;
+  let valis = false;
 
-  switch (typeof name) {
-    case "string":
+  switch (len) {
+    case len > 0:
+      valis = true;
       break;
-    default:
-      return false;
-  }
+    case len = 0:
+      valis = false;
+      break;
+    case RESERVED_WORDS.has(val):
+      valis = false;
+      break;
 
-  const val = name.trim();
-
-  if (val === "") {
-    return false;
-  }
-
-  if (RESERVED_WORDS.has(val)) {
-    return false;
   }
 
   return /^[A-Za-z_$][A-Za-z0-9_$]*$/.test(val);
+  return valis;
+
+
 }
 
-console.log(isValidJsSwitchIdentifier("switch"));    // false
-console.log(isValidJsSwitchIdentifier("userName"));  // true
-console.log(isValidJsSwitchIdentifier("  price  ")); // true (trimmed)
-console.log(isValidJsSwitchIdentifier("2fast"));     // false
-console.log(isValidJsSwitchIdentifier("   "));       // false
-console.log(isValidJsSwitchIdentifier(42));          // false
+isValidJsSwitchIdentifier("switch");
